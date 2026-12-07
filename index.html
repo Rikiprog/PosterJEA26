@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#be0d18">
+<title>Je serai là – 19èmes Journées de l'Excellence FSEG</title>
+<meta name="description" content="Crée ton affiche « Je serai là » pour les 19èmes Journées de l'Excellence de la FSEG – Université de Ngaoundéré.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .big{
+    background-color: blue;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <span class="badge">19<sup>èmes</sup> Journées de l'Excellence</span>
+    <h1>Crée ton affiche <em>« Je serai là »</em></h1>
+    <p>Ajoute ta photo et ton nom, ajuste en direct, puis enregistre l'image dans ta galerie.</p>
+  </div>
+</header>
+
+<main class="app">
+
+  <button class="btn primary big" id="openForm" type="button">
+    <i class="bi bi-magic"></i> <span id="openLabel">Créer mon visuel</span>
+  </button>
+
+  <div class="canvas-wrap" id="canvasWrap">
+    <canvas id="canvas" width="2000" height="2000"></canvas>
+    <div class="hint" id="hint"><i class="bi bi-hand-index-thumb"></i> Glisse la photo pour la déplacer</div>
+  </div>
+  <p class="live"><span class="dot"></span> Aperçu en temps réel</p>
+
+  <div class="actions">
+    <button class="btn primary" id="download" type="button"><i class="bi bi-download"></i> Télécharger l'image</button>
+    <button class="btn dark" id="share" type="button"><i class="bi bi-share-fill"></i> Enregistrer dans la galerie / Partager</button>
+    <button class="btn ghost" id="edit" type="button"><i class="bi bi-pencil-square"></i> Modifier mes informations</button>
+  </div>
+  <p class="muted msg" id="msg" role="status"></p>
+</main>
+
+<!-- ===== FORMULAIRE (fenêtre plein écran sur téléphone) ===== -->
+<div class="modal" id="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-head">
+      <h2 id="mTitle">Créer mon visuel</h2>
+      <button class="x" type="button" data-close aria-label="Fermer"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="sheet-body">
+
+      <div class="card">
+        <h3><span class="n">1</span> Ta photo</h3>
+        <label class="drop" for="file">
+          <input type="file" id="file" accept="image/*">
+          <i class="bi bi-camera-fill drop-ico"></i>
+          <strong id="dropTitle">Choisir une photo</strong>
+          <small>Galerie ou appareil photo</small>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">2</span> Ton nom et prénoms</h3>
+        <input type="text" id="name" class="txt" maxlength="80" placeholder="Ex : RIKIDI HASSAN" autocomplete="name" enterkeyhint="done">
+        <small class="muted">Même un nom très long tient dans le cadre.</small>
+      </div>
+
+      <div class="card" id="adjustCard">
+        <h3><span class="n">3</span> Ajuste ta photo</h3>
+
+        <div class="mini-wrap" id="miniWrap">
+          <canvas id="canvas2" width="800" height="800"></canvas>
+        </div>
+        <p class="muted center"><i class="bi bi-arrows-move"></i> Glisse la photo, pince pour zoomer</p>
+
+        <div class="row z">
+          <label for="zoom">Zoom</label>
+          <button class="mini" id="zoomOut" type="button" aria-label="Dézoomer"><i class="bi bi-dash-lg"></i></button>
+          <input type="range" id="zoom" min="1" max="4" step="0.01" value="1">
+          <button class="mini" id="zoomIn" type="button" aria-label="Zoomer"><i class="bi bi-plus-lg"></i></button>
+        </div>
+        <div class="row">
+          <label for="posX">Gauche / Droite</label>
+          <input type="range" id="posX" min="-1" max="1" step="0.001" value="0">
+        </div>
+        <div class="row">
+          <label for="posY">Haut / Bas</label>
+          <input type="range" id="posY" min="-1" max="1" step="0.001" value="0">
+        </div>
+
+        <div class="btns">
+          <button class="btn ghost" id="flip" type="button"><i class="bi bi-arrow-left-right"></i> Miroir</button>
+          <button class="btn ghost" id="reset" type="button"><i class="bi bi-arrow-counterclockwise"></i> Réinitialiser</button>
+          <button class="btn ghost" id="remove" type="button"><i class="bi bi-trash3"></i> Retirer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-foot">
+      <p class="muted err-line" id="mMsg" role="status"></p>
+      <button class="btn primary" id="done" type="button"><i class="bi bi-check-lg"></i> Terminer et voir le visuel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUI A DÉVELOPPÉ ===== -->
+<section class="dev" id="dev">
+  <div class="dev-inner">
+    <h2>Qui a développé cette application&nbsp;?</h2>
+    <div class="dev-card">
+      <div class="avatar" id="devAvatar">RH</div>
+      <div class="dev-info">
+        <h3 id="devName">Rikidi Hassan</h3>
+        <p class="role" id="devRole"></p>
+        <p class="bio" id="devBio"></p>
+        <ul class="links" id="devLinks"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  &copy; <span id="year"></span> – Association des Étudiants de la FSEG · Université de Ngaoundéré
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/template-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

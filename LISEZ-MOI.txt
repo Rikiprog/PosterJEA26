@@ -1,0 +1,9 @@
+AFFICHE "JE SERAI LÀ" – 19èmes Journées de l'Excellence FSEG
+=============================================================
+UTILISER : double-clique sur index.html (fonctionne sans internet).
+HÉBERGER : envoie tout le dossier sur Netlify / Vercel / GitHub Pages / ton hébergeur.
+TES INFOS : ouvre js/config.js et remplace téléphone, email, WhatsApp, portfolio
+            (et mets ta photo dans assets/ puis indique son chemin dans "photo").
+
+ICÔNES : le site utilise Bootstrap Icons (chargées en ligne). Sans internet, le site
+         fonctionne mais les icônes n'apparaissent pas.
