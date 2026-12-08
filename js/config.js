@@ -14,10 +14,10 @@ window.CONFIG = {
     photo: "",
     // Supprime ou ajoute des lignes ("icon" = nom d'une icône Bootstrap Icons, ex : bi-facebook, bi-instagram, bi-linkedin, bi-github). "href" peut être tel:, mailto:, https://...
     links: [
-      { icon: "bi-telephone-fill", label: "Téléphone", text: "+237 681 83 48 57",   href: "tel:+237688705586" },
-      { icon: "bi-envelope-fill", label: "Email", text: "rikidihassan@gmail.com", href: "mailto:ton.email@gmail.com" },
-      { icon: "bi-whatsapp", label: "WhatsApp", text: "Discuter sur WhatsApp", href: "https://wa.me/237681834857" },
-      { icon: "bi-globe2", label: "Portfolio", text: "Voir mes réalisations", href: "https://rikidi.vercel.app" }
+      { icon: "bi-telephone-fill", label: "Téléphone", text: "+237 6XX XX XX XX",   href: "tel:+2376XXXXXXXX" },
+      { icon: "bi-envelope-fill", label: "Email", text: "ton.email@gmail.com", href: "mailto:ton.email@gmail.com" },
+      { icon: "bi-whatsapp", label: "WhatsApp", text: "Discuter sur WhatsApp", href: "https://wa.me/2376XXXXXXXX" },
+      { icon: "bi-globe2", label: "Portfolio", text: "Voir mes réalisations", href: "https://" }
     ]
   },
 
